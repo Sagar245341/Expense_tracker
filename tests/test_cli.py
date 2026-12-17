@@ -1,5 +1,6 @@
 import json
 import os
+import re
 
 from typer.testing import CliRunner
 
@@ -15,9 +16,10 @@ def test_help_exposes_expense_commands():
 
 
 def test_nested_budget_help():
-    result = CliRunner().invoke(app, ["budget", "set", "--help"])
+    result = CliRunner().invoke(app, ["budget", "set", "--help"], color=True)
     assert result.exit_code == 0
-    assert "--clear" in result.output
+    help_output = re.sub(r"\x1b\[[0-9;]*m", "", result.output)
+    assert "--clear" in help_output
 
 
 def test_full_cli_workflow(test_database, monkeypatch):
