@@ -1,0 +1,31 @@
+[project]
+name = "cli-expensetracker"
+version = "0.1.0"
+description = "A secure, multi-user PostgreSQL-backed command-line expense tracker"
+readme = "README.md"
+authors = [
+    { name = "sagar@245341", email = "sagarsinghw0@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "keyring>=25.6.0",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "rich>=15.0.0",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+expense = "cli_expensetracker:main"
+cli-expensetracker = "cli_expensetracker:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
